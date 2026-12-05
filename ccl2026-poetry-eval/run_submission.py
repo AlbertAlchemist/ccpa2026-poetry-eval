@@ -97,6 +97,10 @@ def load_env_file(path: str) -> None:
 
 def main() -> None:
     args = build_parser().parse_args()
+    default_test_dir = str(WORKSPACE / "CCPA2026-test_data")
+    if args.test_dir == default_test_dir and not Path(args.test_dir).exists():
+        args.test_dir = str(ROOT / "samples" / "mock_official_test")
+        print(f"CCPA2026-test_data not found; falling back to bundled sample data: {args.test_dir}")
     load_env_file(args.env_file)
 
     # 重要：必须在 load_env_file 之后再 import。
